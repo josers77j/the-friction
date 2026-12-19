@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoolTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/config/stool_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+push_accel = 5.0
+glide_friction = 1.0
+max_speed = 6.5
+bounce = 0.4
+seat_eye_height = 1.1
+tilt_deg = 3.0

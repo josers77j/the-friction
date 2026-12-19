@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PlayerTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/config/player_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+walk_speed = 3.5
+accel = 12.0
+friction = 14.0
+mouse_sens = 0.0025
+stick_sens = 3.0
+carry_speed_mult = 0.75
+bob_amount = 0.03
+bob_freq = 8.0
+strafe_roll_deg = 1.5
+carry_roll_deg = 2.0
