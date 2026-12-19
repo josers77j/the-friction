@@ -5,24 +5,24 @@ extends RefCounted
 static func random_method(rng: RandomNumberGenerator) -> int:
 	var roll: float = rng.randf()
 	if roll < 0.4:
-		return Repair.Method.PLUG
+		return RepairSim.Method.PLUG
 	elif roll < 0.8:
-		return Repair.Method.PATCH
+		return RepairSim.Method.PATCH
 	elif roll < 0.9:
-		return Repair.Method.PATCH_PLUG
+		return RepairSim.Method.PATCH_PLUG
 	else:
-		return Repair.Method.NEW_TIRE
+		return RepairSim.Method.NEW_TIRE
 
 
-static func request_text(m: int) -> String:
+static func request_key(m: int) -> String:
 	match m:
-		Repair.Method.PLUG:
-			return "Solo póngale un tapón, voy con prisa"
-		Repair.Method.PATCH:
-			return "Parchéelo, pero barato"
-		Repair.Method.PATCH_PLUG:
-			return "Quiero la reparación buena"
-		Repair.Method.NEW_TIRE:
-			return "Póngale uno nuevo"
+		RepairSim.Method.PLUG:
+			return "REQ_PLUG"
+		RepairSim.Method.PATCH:
+			return "REQ_PATCH"
+		RepairSim.Method.PATCH_PLUG:
+			return "REQ_PATCH_PLUG"
+		RepairSim.Method.NEW_TIRE:
+			return "REQ_NEW_TIRE"
 		_:
 			return ""

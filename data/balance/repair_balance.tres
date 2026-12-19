@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RepairBalance" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/repair_balance.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nail_tread_quality = Array[float]([0.6, 0.8, 0.95, 1.0])
+cut_tread_quality = Array[float]([0.35, 0.6, 0.8, 1.0])
+sidewall_cut_quality = Array[float]([0.15, 0.2, 0.25, 1.0])
+large_leak_threshold_mm = 6.0
+large_leak_penalty = 0.2
+blind_repair_multiplier = 0.5
+min_working_quality = 0.1
+min_durability_days = 1
+max_durability_days = 365
+method_time_sec = Array[int]([30, 90, 120, 60])
+method_material_cost = Array[int]([2, 5, 8, 60])

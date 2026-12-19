@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1"]
+[ext_resource type="Resource" path="res://data/tuning/player_movement.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_detector.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/player/player_state_machine.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/player/states/walking_state.gd" id="5"]
+
+[sub_resource type="CapsuleShape3D" id="1"]
+radius = 0.35
+height = 1.75
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 117
+script = ExtResource("1")
+movement_config = ExtResource("2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("1")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
+
+[node name="InteractionDetector" type="RayCast3D" parent="Head/Camera3D"]
+target_position = Vector3(0, 0, -3.5)
+collision_mask = 9
+collide_with_areas = true
+collide_with_bodies = true
+script = ExtResource("3")
+
+[node name="PlayerStateMachine" type="Node" parent="."]
+script = ExtResource("4")
+initial_state = NodePath("WalkingState")
+
+[node name="WalkingState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("5")

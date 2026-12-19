@@ -12,6 +12,7 @@ var leak_angle_deg: float = 0.0
 var leak_size_mm: float = 3.0
 var leak_found: bool = false
 var repaired: bool = false
+var applied_method: int = -1
 var wear: float = 0.0
 
 
