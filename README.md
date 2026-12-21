@@ -1,16 +1,17 @@
-# Taller de Neumáticos — Fase 0 (Arquitectura Base)
+# Taller de Neumáticos — Fase 1 (Bloque 1A)
 
-Base arquitectónica limpia en **Godot 4.7.2** (GDScript con tipado estático) preparada para el desarrollo guiado por especificaciones (SDD). El prototipo inicial quedó preservado en Git bajo el tag `prueba-0`.
+Prototipo jugable sobre la arquitectura limpia de Fase 0 (**Godot 4.7.2**, GDScript tipado, GdUnit4). Los hitos anteriores están preservados en Git bajo los tags `prueba-0` y `fase-0`.
 
 ## Documentación SDD
 
 - [docs/vision.md](docs/vision.md) — Visión de diseño, sistemas, sinergias e ideas candidatas.
 - [docs/roadmap.md](docs/roadmap.md) — Hoja de ruta por fases (Fase 0 a Fase 6).
-- [docs/specs/fase-0/](docs/specs/fase-0/00-overview.md) — Especificaciones de arquitectura, capas de colisión, FSM, interacción, simulación pura y testing.
+- [docs/specs/fase-0/](docs/specs/fase-0/00-overview.md) — Especificaciones de arquitectura base.
+- [docs/specs/fase-1/01-block-1a.md](docs/specs/fase-1/01-block-1a.md) — Especificación del Bloque 1A.
 
 ## Cómo abrir y ejecutar
 
-- **Desde el editor:** abre Godot (`open -a Godot`), carga `project.godot` y pulsa **F5** (ejecuta `scenes/world/sandbox_fase0.tscn`).
+- **Desde el editor:** abre Godot (`open -a Godot`), carga `project.godot` y pulsa **F5** (ejecuta `scenes/world/workshop.tscn`).
 - **Desde terminal:**
   ```bash
   /Applications/Godot.app/Contents/MacOS/Godot --path /Users/josetrejo/develop/game
@@ -20,17 +21,21 @@ Base arquitectónica limpia en **Godot 4.7.2** (GDScript con tipado estático) p
 
 | Acción | Teclado y mouse | Mando |
 |---|---|---|
-| Moverse | `W A S D` | Stick izquierdo |
+| Moverse / impulsar taburete | `W A S D` | Stick izquierdo |
 | Mirar | Mouse | Stick derecho |
-| Interactuar | `E` | `A` |
+| Interactuar / Sentarse / Tomar herramienta / Válvula del gato | `E` | `A` |
+| Sujetar neumático (mantener, física segura contra paredes) | `Clic izquierdo` | `LT` |
+| Usar herramienta / Patear rueda / Lanzar neumático / Bombear gato | `Clic derecho` | `RT` |
+| Devolver herramienta al estante (manos libres) | `G` | `B` |
 | Mostrar / ocultar ayuda | `F1` | `Y` |
 | Liberar / capturar mouse | `Esc` | — |
 
 ## Recursos editables sin tocar código
 
-- `data/tuning/player_movement.tres` — Velocidad, aceleración, fricción, sensibilidad, *head bob* y *strafe roll*.
-- `data/balance/repair_balance.tres` — Tablas de calidad, penalizaciones, durabilidad, costos y tiempos de reparación.
-- `data/materials/*.tres` — Materiales compartidos de la escena.
+- `data/tuning/player_movement.tres` — Velocidad, aceleración, sensibilidad y balanceo.
+- `data/tuning/stool_movement.tres` — Impulso, deslizamiento, rebote e inclinación del taburete.
+- `data/balance/wheel_removal_balance.tres` — Resistencia por óxido, daño de patada/martillo, multiplicador del aceite, pasos del gato y física de agarre/rodado.
+- `data/balance/repair_balance.tres` — Balance de reparaciones.
 - `localization/strings.csv` — Textos localizados (`es` / `en`).
 
 ## Verificación automática (Headless + GdUnit4)

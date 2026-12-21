@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/tools/tool_pickup.gd" id="1"]
+[ext_resource type="Material" path="res://data/materials/mat_tool_metal.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="3"]
+
+[sub_resource type="CylinderMesh" id="1"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.45
+
+[sub_resource type="CylinderMesh" id="2"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.34
+
+[sub_resource type="BoxShape3D" id="3"]
+size = Vector3(0.42, 0.25, 0.48)
+
+[node name="LugWrenchPickup" type="Node3D"]
+script = ExtResource("1")
+tool_type = 1
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="BarA" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.04, 0)
+mesh = SubResource("1")
+surface_material_override/0 = ExtResource("2")
+
+[node name="BarB" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("2")
+surface_material_override/0 = ExtResource("2")
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("3")
+interaction_id = &"take_lug_wrench"
+prompt_key = "PROMPT_TAKE_TOOL"
+action_name = &"interact"
+max_distance = 2.4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("3")

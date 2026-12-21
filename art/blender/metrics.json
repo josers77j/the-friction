@@ -1,0 +1,265 @@
+{
+  "blender_version": "5.3.1",
+  "coordinate_system": "Godot 4 (+X right, +Y up, +Z front, meters)",
+  "shared_standards": {
+    "tire_outer_radius_m": 0.33,
+    "tire_bead_radius_m": 0.205,
+    "tire_width_m": 0.22,
+    "rim_radius_m": 0.208,
+    "rim_width_m": 0.196,
+    "lug_count": 5,
+    "pcd_m": 0.1143,
+    "lug_circle_radius_m": 0.05715,
+    "lug_seat_x_m": -0.082,
+    "lug_across_flats_m": 0.024,
+    "lug_length_m": 0.034
+  },
+  "assets": {
+    "tire_urban": {
+      "glb": "assets/models/tires/tire_urban.glb",
+      "blend": "art/blender/blend/tire_urban.blend",
+      "outer_radius_m": 0.33,
+      "bead_radius_m": 0.205,
+      "width_m": 0.22,
+      "bbox_godot": {
+        "min": [
+          -0.112,
+          -0.33,
+          -0.33
+        ],
+        "max": [
+          0.112,
+          0.33,
+          0.33
+        ],
+        "size": [
+          0.224,
+          0.66,
+          0.66
+        ]
+      },
+      "sockets_godot": {
+        "Socket_Valve": [
+          -0.095,
+          0.19,
+          -0.0
+        ]
+      }
+    },
+    "rim_5spoke": {
+      "glb": "assets/models/rims/rim_5spoke.glb",
+      "blend": "art/blender/blend/rim_5spoke.blend",
+      "radius_m": 0.208,
+      "width_m": 0.196,
+      "pcd_m": 0.1143,
+      "lug_count": 5,
+      "lug_seat_x_m": -0.082,
+      "bbox_godot": {
+        "min": [
+          -0.098,
+          -0.208,
+          -0.208
+        ],
+        "max": [
+          0.098,
+          0.208,
+          0.208
+        ],
+        "size": [
+          0.196,
+          0.416,
+          0.416
+        ]
+      },
+      "sockets_godot": {
+        "Socket_Lug_0": [
+          -0.082,
+          0.05715,
+          0.0
+        ],
+        "Socket_Lug_1": [
+          -0.082,
+          0.01766,
+          0.05435
+        ],
+        "Socket_Lug_2": [
+          -0.082,
+          -0.04624,
+          0.03359
+        ],
+        "Socket_Lug_3": [
+          -0.082,
+          -0.04624,
+          -0.03359
+        ],
+        "Socket_Lug_4": [
+          -0.082,
+          0.01766,
+          -0.05435
+        ],
+        "Socket_TPMS": [
+          -0.025,
+          0.175,
+          -0.0
+        ]
+      }
+    },
+    "rim_steel": {
+      "glb": "assets/models/rims/rim_steel.glb",
+      "blend": "art/blender/blend/rim_steel.blend",
+      "radius_m": 0.208,
+      "width_m": 0.196,
+      "pcd_m": 0.1143,
+      "lug_count": 5,
+      "lug_seat_x_m": -0.082,
+      "bbox_godot": {
+        "min": [
+          -0.098,
+          -0.208,
+          -0.208
+        ],
+        "max": [
+          0.098,
+          0.208,
+          0.208
+        ],
+        "size": [
+          0.196,
+          0.416,
+          0.416
+        ]
+      },
+      "sockets_godot": {
+        "Socket_Lug_0": [
+          -0.082,
+          0.05715,
+          0.0
+        ],
+        "Socket_Lug_1": [
+          -0.082,
+          0.01766,
+          0.05435
+        ],
+        "Socket_Lug_2": [
+          -0.082,
+          -0.04624,
+          0.03359
+        ],
+        "Socket_Lug_3": [
+          -0.082,
+          -0.04624,
+          -0.03359
+        ],
+        "Socket_Lug_4": [
+          -0.082,
+          0.01766,
+          -0.05435
+        ],
+        "Socket_TPMS": [
+          -0.025,
+          0.175,
+          -0.0
+        ]
+      }
+    },
+    "lug_hex": {
+      "glb": "assets/models/hardware/lug_hex.glb",
+      "blend": "art/blender/blend/lug_hex.blend",
+      "across_flats_m": 0.024,
+      "length_m": 0.034,
+      "bbox_godot": {
+        "min": [
+          -0.034,
+          -0.0132,
+          -0.01386
+        ],
+        "max": [
+          0.0,
+          0.0132,
+          0.01386
+        ],
+        "size": [
+          0.034,
+          0.0264,
+          0.02772
+        ]
+      }
+    },
+    "lug_lock": {
+      "glb": "assets/models/hardware/lug_lock.glb",
+      "blend": "art/blender/blend/lug_lock.blend",
+      "outer_diameter_m": 0.027,
+      "length_m": 0.034,
+      "bbox_godot": {
+        "min": [
+          -0.034,
+          -0.0135,
+          -0.0135
+        ],
+        "max": [
+          0.0,
+          0.0135,
+          0.0135
+        ],
+        "size": [
+          0.034,
+          0.027,
+          0.027
+        ]
+      }
+    },
+    "sedan_body": {
+      "glb": "assets/models/vehicles/sedan_body.glb",
+      "blend": "art/blender/blend/sedan_body.blend",
+      "wheelbase_m": 2.56,
+      "track_width_m": 1.66,
+      "axle_height_m": 0.33,
+      "wheel_arch_radius_m": 0.385,
+      "ground_clearance_m": 0.22,
+      "bbox_godot": {
+        "min": [
+          -1.0,
+          -0.04,
+          -2.21
+        ],
+        "max": [
+          1.0,
+          1.44,
+          2.21
+        ],
+        "size": [
+          2.0,
+          1.48,
+          4.42
+        ]
+      },
+      "sockets_godot": {
+        "Socket_Wheel_FL": [
+          -0.83,
+          0.33,
+          1.28
+        ],
+        "Socket_Wheel_FR": [
+          0.83,
+          0.33,
+          1.28
+        ],
+        "Socket_Wheel_RL": [
+          -0.83,
+          0.33,
+          -1.28
+        ],
+        "Socket_Wheel_RR": [
+          0.83,
+          0.33,
+          -1.28
+        ],
+        "Socket_Jack_FL": [
+          -0.82,
+          0.215,
+          0.72
+        ]
+      }
+    }
+  }
+}

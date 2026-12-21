@@ -1,0 +1,64 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/mounted_wheel.gd" id="1"]
+[ext_resource type="Resource" path="res://data/balance/wheel_removal_balance.tres" id="2"]
+[ext_resource type="Material" path="res://data/materials/mat_rust.tres" id="3"]
+[ext_resource type="PackedScene" path="res://assets/models/tires/tire_urban.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/models/rims/rim_5spoke.glb" id="5"]
+[ext_resource type="PackedScene" path="res://assets/models/hardware/lug_hex.glb" id="6"]
+[ext_resource type="Script" path="res://scripts/vehicles/mounted_wheel_interactable.gd" id="7"]
+
+[sub_resource type="CylinderMesh" id="1"]
+top_radius = 0.075
+bottom_radius = 0.075
+height = 0.04
+radial_segments = 16
+
+[sub_resource type="CylinderShape3D" id="2"]
+height = 0.28
+radius = 0.38
+
+[node name="MountedWheel" type="Node3D"]
+script = ExtResource("1")
+balance = ExtResource("2")
+
+[node name="HubRustMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.055, 0, 0)
+mesh = SubResource("1")
+surface_material_override/0 = ExtResource("3")
+
+[node name="WheelVisual" type="Node3D" parent="."]
+
+[node name="TireModel" parent="WheelVisual" instance=ExtResource("4")]
+
+[node name="RimModel" parent="WheelVisual" instance=ExtResource("5")]
+
+[node name="Lug0" parent="WheelVisual" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.082, 0.05715, 0)
+
+[node name="Lug1" parent="WheelVisual" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.082, 0.01766, 0.05435)
+
+[node name="Lug2" parent="WheelVisual" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.082, -0.04624, 0.03359)
+
+[node name="Lug3" parent="WheelVisual" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.082, -0.04624, -0.03359)
+
+[node name="Lug4" parent="WheelVisual" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.082, 0.01766, -0.05435)
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("7")
+interaction_id = &"mounted_wheel"
+prompt_key = "PROMPT_KICK_WHEEL"
+action_name = &"hand_right"
+max_distance = 2.4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.04, 0, 0)
+shape = SubResource("2")

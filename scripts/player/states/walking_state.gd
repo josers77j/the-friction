@@ -24,6 +24,9 @@ func handle_input(event: InputEvent) -> void:
 func physics_update(delta: float) -> void:
 	var cfg: PlayerMovementConfig = player.movement_config
 
+	if Input.is_action_just_pressed("drop_tool"):
+		player.hands.drop_tool()
+
 	var look_vec := Vector2(
 		Input.get_action_strength("look_right") - Input.get_action_strength("look_left"),
 		Input.get_action_strength("look_down") - Input.get_action_strength("look_up")
@@ -40,9 +43,13 @@ func physics_update(delta: float) -> void:
 	var basis_yaw := Basis(Vector3.UP, player.rotation.y)
 	var move_dir: Vector3 = (basis_yaw * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 
+	var max_spd: float = cfg.walk_speed
+	if player.hands.has_tire():
+		max_spd *= cfg.carry_speed_mult
+
 	if move_dir.length_squared() > 0.001:
-		player.velocity.x = move_toward(player.velocity.x, move_dir.x * cfg.walk_speed, cfg.accel * delta)
-		player.velocity.z = move_toward(player.velocity.z, move_dir.z * cfg.walk_speed, cfg.accel * delta)
+		player.velocity.x = move_toward(player.velocity.x, move_dir.x * max_spd, cfg.accel * delta)
+		player.velocity.z = move_toward(player.velocity.z, move_dir.z * max_spd, cfg.accel * delta)
 	else:
 		player.velocity.x = move_toward(player.velocity.x, 0.0, cfg.friction * delta)
 		player.velocity.z = move_toward(player.velocity.z, 0.0, cfg.friction * delta)
@@ -64,4 +71,8 @@ func physics_update(delta: float) -> void:
 	player.head.position.y = cfg.stand_eye_height + bob_offset
 
 	var target_roll: float = -input_dir.x * deg_to_rad(cfg.strafe_roll_deg)
+	if player.hands.has_tire():
+		target_roll += sin(_bob_phase) * deg_to_rad(cfg.carry_roll_deg)
 	player.camera.rotation.z = lerp_angle(player.camera.rotation.z, target_roll, minf(1.0, delta * 10.0))
+
+	player.hands.process_free_input(player)

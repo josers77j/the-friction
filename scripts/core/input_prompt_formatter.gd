@@ -36,6 +36,25 @@ static func format_prompt(prompt_key: String, action: StringName, device: int) -
 	return pattern % [label, text]
 
 
+static func format_dual_prompt(
+	primary_key: String,
+	primary_action: StringName,
+	secondary_key: String,
+	secondary_action: StringName,
+	device: int
+) -> String:
+	if secondary_key.is_empty():
+		return format_prompt(primary_key, primary_action, device)
+	if primary_key.is_empty():
+		return format_prompt(secondary_key, secondary_action, device)
+	var p_label: String = get_action_label(primary_action, device)
+	var p_text: String = TranslationServer.translate(primary_key)
+	var s_label: String = get_action_label(secondary_action, device)
+	var s_text: String = TranslationServer.translate(secondary_key)
+	var pattern: String = TranslationServer.translate("PROMPT_DUAL_FORMAT")
+	return pattern % [p_label, p_text, s_label, s_text]
+
+
 static func _format_mouse_button(button: MouseButton) -> String:
 	match button:
 		MOUSE_BUTTON_LEFT:

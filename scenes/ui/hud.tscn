@@ -67,8 +67,8 @@ horizontal_alignment = 1
 layout_mode = 1
 offset_left = 16.0
 offset_top = 16.0
-offset_right = 410.0
-offset_bottom = 220.0
+offset_right = 460.0
+offset_bottom = 270.0
 mouse_filter = 2
 
 [node name="HelpMargin" type="MarginContainer" parent="Root/HelpPanel"]
@@ -84,3 +84,62 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
+
+[node name="ToolStatusLabel" type="Label" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -76.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="IntroOverlay" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -230.0
+offset_right = 520.0
+offset_bottom = -48.0
+grow_vertical = 0
+
+[node name="IntroMargin" type="MarginContainer" parent="Root/IntroOverlay"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="IntroVBox" type="VBoxContainer" parent="Root/IntroOverlay/IntroMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="IntroTitle" type="Label" parent="Root/IntroOverlay/IntroMargin/IntroVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+
+[node name="IntroSubtitle" type="Label" parent="Root/IntroOverlay/IntroMargin/IntroVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="StartButton" type="Button" parent="Root/IntroOverlay/IntroMargin/IntroVBox"]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 18

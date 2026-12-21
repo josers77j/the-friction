@@ -1,0 +1,63 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/tools/hydraulic_jack.gd" id="1"]
+[ext_resource type="Resource" path="res://data/balance/wheel_removal_balance.tres" id="2"]
+[ext_resource type="Material" path="res://data/materials/mat_tool_red.tres" id="3"]
+[ext_resource type="Material" path="res://data/materials/mat_tool_metal.tres" id="4"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="5"]
+
+[sub_resource type="BoxMesh" id="1"]
+size = Vector3(0.55, 0.14, 0.26)
+
+[sub_resource type="BoxMesh" id="2"]
+size = Vector3(0.38, 0.08, 0.12)
+
+[sub_resource type="CylinderMesh" id="3"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.72
+
+[sub_resource type="BoxShape3D" id="4"]
+size = Vector3(0.95, 0.65, 0.45)
+
+[node name="HydraulicJack" type="Node3D"]
+script = ExtResource("1")
+balance = ExtResource("2")
+
+[node name="BaseMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("1")
+surface_material_override/0 = ExtResource("3")
+
+[node name="ArmPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.14, 0)
+
+[node name="ArmMesh" type="MeshInstance3D" parent="ArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.03, 0)
+mesh = SubResource("2")
+surface_material_override/0 = ExtResource("4")
+
+[node name="HandlePivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.14, 0)
+
+[node name="HandleMesh" type="MeshInstance3D" parent="HandlePivot"]
+transform = Transform3D(0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0, 1, -0.24, 0.24, 0)
+mesh = SubResource("3")
+surface_material_override/0 = ExtResource("4")
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("5")
+interaction_id = &"hydraulic_jack"
+prompt_key = "PROMPT_JACK_LOCK"
+action_name = &"interact"
+secondary_prompt_key = "PROMPT_JACK_PUMP"
+secondary_action_name = &"hand_right"
+max_distance = 2.6
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.28, 0)
+shape = SubResource("4")

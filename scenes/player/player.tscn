@@ -1,20 +1,68 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1"]
 [ext_resource type="Resource" path="res://data/tuning/player_movement.tres" id="2"]
-[ext_resource type="Script" path="res://scripts/interaction/interaction_detector.gd" id="3"]
-[ext_resource type="Script" path="res://scripts/player/player_state_machine.gd" id="4"]
-[ext_resource type="Script" path="res://scripts/player/states/walking_state.gd" id="5"]
+[ext_resource type="Resource" path="res://data/tuning/stool_movement.tres" id="3"]
+[ext_resource type="Resource" path="res://data/balance/wheel_removal_balance.tres" id="4"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_detector.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/player/player_state_machine.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/player/states/walking_state.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/player/states/seated_intro_state.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/player/states/stool_state.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/player/hands.gd" id="10"]
+[ext_resource type="Material" path="res://data/materials/mat_glove.tres" id="11"]
+[ext_resource type="Material" path="res://data/materials/mat_sleeve.tres" id="12"]
+[ext_resource type="Material" path="res://data/materials/mat_tool_metal.tres" id="13"]
+[ext_resource type="Material" path="res://data/materials/mat_wood.tres" id="14"]
+[ext_resource type="Material" path="res://data/materials/mat_tool_blue.tres" id="15"]
+[ext_resource type="Material" path="res://data/materials/mat_tool_red.tres" id="16"]
 
 [sub_resource type="CapsuleShape3D" id="1"]
 radius = 0.35
 height = 1.75
+
+[sub_resource type="BoxMesh" id="2"]
+size = Vector3(0.09, 0.05, 0.16)
+
+[sub_resource type="CylinderMesh" id="3"]
+top_radius = 0.038
+bottom_radius = 0.044
+height = 0.28
+
+[sub_resource type="CylinderMesh" id="4"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.36
+
+[sub_resource type="CylinderMesh" id="5"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.24
+
+[sub_resource type="BoxMesh" id="6"]
+size = Vector3(0.03, 0.03, 0.28)
+
+[sub_resource type="BoxMesh" id="7"]
+size = Vector3(0.11, 0.055, 0.055)
+
+[sub_resource type="CylinderMesh" id="8"]
+top_radius = 0.032
+bottom_radius = 0.034
+height = 0.15
+
+[sub_resource type="BoxMesh" id="9"]
+size = Vector3(0.14, 0.09, 0.26)
+
+[sub_resource type="BoxMesh" id="10"]
+size = Vector3(0.025, 0.025, 0.18)
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
 collision_mask = 117
 script = ExtResource("1")
 movement_config = ExtResource("2")
+stool_config = ExtResource("3")
+wheel_balance = ExtResource("4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
@@ -31,11 +79,92 @@ target_position = Vector3(0, 0, -3.5)
 collision_mask = 9
 collide_with_areas = true
 collide_with_bodies = true
-script = ExtResource("3")
+script = ExtResource("5")
+
+[node name="Hands" type="Node3D" parent="Head/Camera3D"]
+script = ExtResource("10")
+
+[node name="LeftHand" type="Node3D" parent="Head/Camera3D/Hands"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.25, -0.45)
+
+[node name="Glove" type="MeshInstance3D" parent="Head/Camera3D/Hands/LeftHand"]
+mesh = SubResource("2")
+surface_material_override/0 = ExtResource("11")
+
+[node name="Arm" type="MeshInstance3D" parent="Head/Camera3D/Hands/LeftHand"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.01, 0.21)
+mesh = SubResource("3")
+surface_material_override/0 = ExtResource("12")
+
+[node name="RightHand" type="Node3D" parent="Head/Camera3D/Hands"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.25, -0.45)
+
+[node name="Glove" type="MeshInstance3D" parent="Head/Camera3D/Hands/RightHand"]
+mesh = SubResource("2")
+surface_material_override/0 = ExtResource("11")
+
+[node name="Arm" type="MeshInstance3D" parent="Head/Camera3D/Hands/RightHand"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.01, 0.21)
+mesh = SubResource("3")
+surface_material_override/0 = ExtResource("12")
+
+[node name="LugWrenchVisual" type="Node3D" parent="Head/Camera3D/Hands/RightHand"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.14)
+
+[node name="BarA" type="MeshInstance3D" parent="Head/Camera3D/Hands/RightHand/LugWrenchVisual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("4")
+surface_material_override/0 = ExtResource("13")
+
+[node name="BarB" type="MeshInstance3D" parent="Head/Camera3D/Hands/RightHand/LugWrenchVisual"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, -0.04)
+mesh = SubResource("5")
+surface_material_override/0 = ExtResource("13")
+
+[node name="HammerVisual" type="Node3D" parent="Head/Camera3D/Hands/RightHand"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.14)
+
+[node name="Handle" type="MeshInstance3D" parent="Head/Camera3D/Hands/RightHand/HammerVisual"]
+mesh = SubResource("6")
+surface_material_override/0 = ExtResource("14")
+
+[node name="Head" type="MeshInstance3D" parent="Head/Camera3D/Hands/RightHand/HammerVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -0.13)
+mesh = SubResource("7")
+surface_material_override/0 = ExtResource("13")
+
+[node name="OilCanVisual" type="Node3D" parent="Head/Camera3D/Hands/RightHand"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.08)
+
+[node name="Can" type="MeshInstance3D" parent="Head/Camera3D/Hands/RightHand/OilCanVisual"]
+mesh = SubResource("8")
+surface_material_override/0 = ExtResource("15")
+
+[node name="JackVisual" type="Node3D" parent="Head/Camera3D/Hands/RightHand"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, -0.05, -0.22)
+
+[node name="Body" type="MeshInstance3D" parent="Head/Camera3D/Hands/RightHand/JackVisual"]
+mesh = SubResource("9")
+surface_material_override/0 = ExtResource("16")
+
+[node name="Handle" type="MeshInstance3D" parent="Head/Camera3D/Hands/RightHand/JackVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.14)
+mesh = SubResource("10")
+surface_material_override/0 = ExtResource("13")
 
 [node name="PlayerStateMachine" type="Node" parent="."]
-script = ExtResource("4")
+script = ExtResource("6")
 initial_state = NodePath("WalkingState")
 
 [node name="WalkingState" type="Node" parent="PlayerStateMachine"]
-script = ExtResource("5")
+script = ExtResource("7")
+
+[node name="SeatedIntroState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("8")
+
+[node name="StoolState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("9")
