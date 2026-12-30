@@ -72,7 +72,41 @@ func test_holding_tire_does_not_push_player_back_and_prevents_regrab_on_launch()
 
 	assert_float(player.global_position.z).is_less(z_before_walk - 0.15)
 
-	# 3. Al lanzar rodando, no permite re-agarrar en el aire hasta soltar hand_left
+	# 3. Al lanzar rodando, no permite re-agarrar en el aire hasta soltar hand_right
 	player.hands.launch_tire_rolling(Vector3(0.0, 0.0, -1.0), Vector3.ZERO, player.wheel_balance)
 	assert_bool(player.hands.has_tire()).is_false()
 	assert_bool(player.hands.try_grab_tire(player.camera, player.get_rid())).is_false()
+
+	# 4. Sosteniendo llanta frente a una pared: bounce = 0 mientras se carga, held_tire_blocked = true, y restaura bounce al soltar
+	var wall := StaticBody3D.new()
+	wall.collision_layer = 1
+	wall.collision_mask = 0
+	wall.position = Vector3(0.0, 1.0, 0.55)
+	var wall_col := CollisionShape3D.new()
+	var wall_shape := BoxShape3D.new()
+	wall_shape.size = Vector3(4.0, 3.0, 0.2)
+	wall_col.shape = wall_shape
+	wall.add_child(wall_col)
+	root.add_child(wall)
+
+	player.global_position = Vector3(0.0, 0.0, 1.45)
+	player.rotation.y = 0.0
+	tire.global_position = Vector3(0.0, 0.55, 0.95)
+	tire.linear_velocity = Vector3.ZERO
+	await _wait_physics(2)
+
+	player.hands.grab_tire(tire, player.get_rid())
+	assert_float(tire.physics_material_override.bounce).is_equal_approx(0.0, 0.001)
+
+	player.hands.update_held_tire(
+		player.camera,
+		player.global_position,
+		player.global_transform.basis,
+		Vector3(0.0, 0.0, -2.0),
+		player.wheel_balance
+	)
+	assert_bool(player.hands.held_tire_blocked).is_true()
+
+	player.hands.release_tire(Vector3.ZERO)
+	assert_bool(player.hands.held_tire_blocked).is_false()
+	assert_float(tire.physics_material_override.bounce).is_greater(0.4)

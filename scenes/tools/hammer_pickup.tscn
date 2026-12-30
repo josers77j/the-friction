@@ -38,7 +38,7 @@ monitorable = true
 script = ExtResource("4")
 interaction_id = &"take_hammer"
 prompt_key = "PROMPT_TAKE_TOOL"
-action_name = &"interact"
+action_name = &"hand_right"
 max_distance = 2.4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]

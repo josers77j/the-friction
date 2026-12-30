@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/tools/tool_pickup.gd" id="1"]
+[ext_resource type="Material" path="res://data/materials/mat_tool_metal.tres" id="2"]
+[ext_resource type="Material" path="res://data/materials/mat_marker_body.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="4"]
+
+[sub_resource type="CylinderMesh" id="1"]
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.16
+
+[sub_resource type="BoxMesh" id="2"]
+size = Vector3(0.01, 0.01, 0.04)
+
+[sub_resource type="BoxShape3D" id="3"]
+size = Vector3(0.24, 0.16, 0.24)
+
+[node name="PsiGaugePickup" type="Node3D"]
+script = ExtResource("1")
+tool_type = 9
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Tube" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.016, 0)
+mesh = SubResource("1")
+surface_material_override/0 = ExtResource("2")
+
+[node name="RodEnd" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0.09)
+mesh = SubResource("2")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("4")
+interaction_id = &"take_psi_gauge"
+prompt_key = "PROMPT_TAKE_TOOL"
+action_name = &"hand_right"
+max_distance = 2.4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("3")

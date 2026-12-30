@@ -1,0 +1,322 @@
+[gd_scene load_steps=36 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/tire_inspect_stand.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/props/tire_inspect_stand_interactable.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/tools/tool_return_interactable.gd" id="3"]
+[ext_resource type="Material" path="res://data/materials/mat_tool_metal.tres" id="4"]
+[ext_resource type="Material" path="res://data/materials/mat_wood.tres" id="5"]
+[ext_resource type="Material" path="res://data/materials/mat_rubber.tres" id="6"]
+[ext_resource type="Material" path="res://data/materials/mat_lug_nut.tres" id="7"]
+[ext_resource type="Material" path="res://data/materials/mat_hole_dark.tres" id="8"]
+[ext_resource type="Material" path="res://data/materials/mat_plug_rubber.tres" id="9"]
+[ext_resource type="PackedScene" path="res://assets/models/tires/tire_urban.glb" id="10"]
+[ext_resource type="PackedScene" path="res://assets/models/rims/rim_5spoke.glb" id="11"]
+[ext_resource type="Material" path="res://data/materials/mat_tool_red.tres" id="12"]
+[ext_resource type="Material" path="res://data/materials/mat_tool_orange.tres" id="13"]
+[ext_resource type="Material" path="res://data/materials/mat_tool_blue.tres" id="14"]
+[ext_resource type="Material" path="res://data/materials/mat_marker_body.tres" id="15"]
+
+[sub_resource type="BoxShape3D" id="1"]
+size = Vector3(1.35, 0.58, 0.82)
+
+[sub_resource type="BoxMesh" id="2"]
+size = Vector3(1.32, 0.08, 0.78)
+
+[sub_resource type="BoxMesh" id="3"]
+size = Vector3(0.08, 0.56, 0.08)
+
+[sub_resource type="CylinderMesh" id="4"]
+top_radius = 0.038
+bottom_radius = 0.038
+height = 0.44
+
+[sub_resource type="BoxMesh" id="5"]
+size = Vector3(0.46, 0.04, 0.56)
+
+[sub_resource type="BoxShape3D" id="6"]
+size = Vector3(1.1, 1.4, 1.05)
+
+[sub_resource type="BoxShape3D" id="7"]
+size = Vector3(0.48, 0.22, 0.58)
+
+[sub_resource type="CylinderMesh" id="8"]
+top_radius = 0.008
+bottom_radius = 0.005
+height = 0.055
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="9"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.014
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="10"]
+top_radius = 0.008
+bottom_radius = 0.009
+height = 0.034
+radial_segments = 8
+
+[sub_resource type="SphereShape3D" id="11"]
+radius = 0.068
+
+[sub_resource type="BoxMesh" id="12"]
+material = ExtResource("6")
+size = Vector3(0.045, 0.045, 0.045)
+
+[sub_resource type="CylinderMesh" id="13"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.72
+
+[sub_resource type="BoxMesh" id="14"]
+size = Vector3(0.18, 0.06, 0.14)
+
+[sub_resource type="BoxMesh" id="15"]
+size = Vector3(0.014, 0.11, 0.014)
+
+[sub_resource type="BoxMesh" id="16"]
+size = Vector3(0.015, 0.058, 0.016)
+
+[sub_resource type="CylinderMesh" id="17"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.105
+
+[sub_resource type="CylinderMesh" id="18"]
+top_radius = 0.004
+bottom_radius = 0.006
+height = 0.12
+
+[sub_resource type="BoxMesh" id="19"]
+size = Vector3(0.048, 0.009, 0.009)
+
+[sub_resource type="BoxMesh" id="20"]
+size = Vector3(0.008, 0.08, 0.008)
+
+[node name="TireInspectStand" type="Node3D"]
+script = ExtResource("1")
+
+[node name="StandBody" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StandBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, 0)
+shape = SubResource("1")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="TableTop" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+mesh = SubResource("2")
+surface_material_override/0 = ExtResource("5")
+
+[node name="LegFL" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.28, 0.32)
+mesh = SubResource("3")
+surface_material_override/0 = ExtResource("4")
+
+[node name="LegFR" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.28, 0.32)
+mesh = SubResource("3")
+surface_material_override/0 = ExtResource("4")
+
+[node name="LegBL" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.28, -0.32)
+mesh = SubResource("3")
+surface_material_override/0 = ExtResource("4")
+
+[node name="LegBR" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.28, -0.32)
+mesh = SubResource("3")
+surface_material_override/0 = ExtResource("4")
+
+[node name="RollerFront" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.16, 0.62, 0.16)
+mesh = SubResource("4")
+surface_material_override/0 = ExtResource("6")
+
+[node name="RollerBack" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.16, 0.62, -0.16)
+mesh = SubResource("4")
+surface_material_override/0 = ExtResource("6")
+
+[node name="SideTray" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.61, 0)
+mesh = SubResource("5")
+surface_material_override/0 = ExtResource("4")
+
+[node name="LampPost" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 0.96, -0.32)
+mesh = SubResource("13")
+surface_material_override/0 = ExtResource("4")
+
+[node name="LampHead" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, -0.422618, 0, 0.422618, 0.906308, -0.38, 1.36, -0.22)
+mesh = SubResource("14")
+surface_material_override/0 = ExtResource("4")
+
+[node name="WorkLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 1.46, 0.3)
+light_color = Color(1, 0.97, 0.9, 1)
+light_energy = 1.45
+omni_range = 3.4
+
+[node name="TireAnchor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.98, 0)
+
+[node name="TirePivot" type="Node3D" parent="TireAnchor"]
+visible = false
+
+[node name="TireModel" parent="TireAnchor/TirePivot" instance=ExtResource("10")]
+
+[node name="RimModel" parent="TireAnchor/TirePivot" instance=ExtResource("11")]
+
+[node name="PunctureSpot" type="Node3D" parent="TireAnchor/TirePivot"]
+
+[node name="NailMesh" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot"]
+visible = false
+mesh = SubResource("8")
+surface_material_override/0 = ExtResource("7")
+
+[node name="HoleMesh" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot"]
+visible = false
+mesh = SubResource("9")
+surface_material_override/0 = ExtResource("8")
+
+[node name="PlugMesh" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot"]
+visible = false
+mesh = SubResource("10")
+surface_material_override/0 = ExtResource("9")
+
+[node name="ActiveToolRig" type="Node3D" parent="TireAnchor/TirePivot/PunctureSpot"]
+visible = false
+
+[node name="PliersAnim" type="Node3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig"]
+visible = false
+
+[node name="LeftBranch" type="Node3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig/PliersAnim"]
+transform = Transform3D(0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0, 0, 1, 0, 0.04, 0)
+
+[node name="HandleL" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig/PliersAnim/LeftBranch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016, 0.055, 0)
+mesh = SubResource("15")
+surface_material_override/0 = ExtResource("12")
+
+[node name="JawL" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig/PliersAnim/LeftBranch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008, -0.028, 0)
+mesh = SubResource("16")
+surface_material_override/0 = ExtResource("4")
+
+[node name="RightBranch" type="Node3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig/PliersAnim"]
+transform = Transform3D(0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 0, 0, 1, 0, 0.04, 0)
+
+[node name="HandleR" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig/PliersAnim/RightBranch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0.055, 0)
+mesh = SubResource("15")
+surface_material_override/0 = ExtResource("12")
+
+[node name="JawR" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig/PliersAnim/RightBranch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008, -0.028, 0)
+mesh = SubResource("16")
+surface_material_override/0 = ExtResource("4")
+
+[node name="ReamerAnim" type="Node3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig"]
+visible = false
+
+[node name="THandle" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig/ReamerAnim"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("17")
+surface_material_override/0 = ExtResource("13")
+
+[node name="Shaft" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig/ReamerAnim"]
+mesh = SubResource("18")
+surface_material_override/0 = ExtResource("4")
+
+[node name="PlugToolAnim" type="Node3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig"]
+visible = false
+
+[node name="THandle" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig/PlugToolAnim"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("17")
+surface_material_override/0 = ExtResource("14")
+
+[node name="Needle" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig/PlugToolAnim"]
+mesh = SubResource("18")
+surface_material_override/0 = ExtResource("4")
+
+[node name="Strip" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig/PlugToolAnim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, 0)
+mesh = SubResource("19")
+surface_material_override/0 = ExtResource("9")
+
+[node name="PsiGaugeAnim" type="Node3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig"]
+visible = false
+
+[node name="Tube" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig/PsiGaugeAnim"]
+mesh = SubResource("18")
+surface_material_override/0 = ExtResource("4")
+
+[node name="Rod" type="MeshInstance3D" parent="TireAnchor/TirePivot/PunctureSpot/ActiveToolRig/PsiGaugeAnim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+mesh = SubResource("20")
+surface_material_override/0 = ExtResource("15")
+
+[node name="PunctureHotspot" type="Area3D" parent="TireAnchor/TirePivot/PunctureSpot"]
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TireAnchor/TirePivot/PunctureSpot/PunctureHotspot"]
+shape = SubResource("11")
+
+[node name="InspectCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 1.12, 1.02)
+fov = 62.0
+
+[node name="StandInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.72, 0.08)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("2")
+interaction_id = &"tire_inspect_stand"
+action_name = &"hand_left"
+secondary_action_name = &"hand_right"
+max_distance = 2.8
+supports_hold = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StandInteractable"]
+shape = SubResource("6")
+
+[node name="TrayReturnArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.66, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("3")
+interaction_id = &"inspect_tray_return"
+prompt_key = "PROMPT_RETURN_TOOL"
+action_name = &"hand_right"
+max_distance = 2.4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrayReturnArea"]
+shape = SubResource("7")
+
+[node name="BurstParticles" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.98, 0)
+emitting = false
+amount = 24
+lifetime = 0.65
+one_shot = true
+explosiveness = 0.95
+mesh = SubResource("12")
+spread = 180.0
+initial_velocity_min = 4.0
+initial_velocity_max = 7.5
+scale_amount_min = 0.5
+scale_amount_max = 1.4

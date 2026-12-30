@@ -31,7 +31,7 @@ monitorable = true
 script = ExtResource("3")
 interaction_id = &"pickup_lug_nut"
 prompt_key = "PROMPT_PICKUP_LUG_NUT"
-action_name = &"interact"
+action_name = &"hand_right"
 max_distance = 2.2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]

@@ -5,15 +5,46 @@ enum DamageType {
 	NAIL_TREAD,
 	CUT_TREAD,
 	SIDEWALL_CUT,
+	BLOWN_OUT,
+}
+
+enum AssemblyState {
+	FULL_WHEEL,
+	TIRE_ONLY,
+	RIM_ONLY,
+}
+
+enum RimMaterial {
+	ALLOY,
+	STEEL,
+	FORGED,
+}
+
+enum PunctureStage {
+	NONE,
+	OBJECT_EMBEDDED,
+	HOLE_OPEN,
+	HOLE_REAMED,
+	PLUGGED_SEALED,
+	PLUGGED_SLOW_LEAK,
 }
 
 var damage_type: int = DamageType.NAIL_TREAD
+var assembly_state: int = AssemblyState.FULL_WHEEL
+var rim_material: int = RimMaterial.ALLOY
+var ply_rating: int = 4
+var wheel_scale: float = 1.0
+var puncture_stage: int = PunctureStage.NONE
 var leak_angle_deg: float = 0.0
 var leak_size_mm: float = 3.0
 var leak_found: bool = false
 var repaired: bool = false
 var applied_method: int = -1
 var wear: float = 0.0
+var psi: float = 32.0
+var recommended_psi: float = 32.0
+var burst_psi: float = 58.0
+var valve_core_present: bool = true
 
 
 static func random(rng: RandomNumberGenerator) -> TireState:
@@ -49,3 +80,7 @@ func is_spray_hit_leak(angle_deg: float, on_tread: bool, tolerance_deg: float = 
 	if on_tread == is_on_sidewall():
 		return false
 	return angle_diff(angle_deg, leak_angle_deg) <= tolerance_deg
+
+
+func has_active_puncture_visual() -> bool:
+	return puncture_stage != PunctureStage.NONE

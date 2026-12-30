@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene load_steps=45 format=3]
 
 [ext_resource type="Material" path="res://data/materials/mat_floor.tres" id="1"]
 [ext_resource type="Material" path="res://data/materials/mat_asphalt.tres" id="2"]
@@ -14,6 +14,18 @@
 [ext_resource type="PackedScene" path="res://scenes/tools/oil_can_pickup.tscn" id="12"]
 [ext_resource type="PackedScene" path="res://scenes/tools/jack_pickup.tscn" id="13"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/props/workshop_board.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/tools/marker_pickup.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/tools/eraser_pickup.tscn" id="17"]
+[ext_resource type="Script" path="res://scripts/tools/tool_return_interactable.gd" id="18"]
+[ext_resource type="PackedScene" path="res://scenes/tools/air_chuck_pickup.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/tools/psi_gauge_pickup.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/props/air_compressor.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/props/tire_spawner_button.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/props/tire_inspect_stand.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://scenes/tools/pliers_pickup.tscn" id="24"]
+[ext_resource type="PackedScene" path="res://scenes/tools/reamer_pickup.tscn" id="25"]
+[ext_resource type="PackedScene" path="res://scenes/tools/plug_tool_pickup.tscn" id="26"]
 
 [sub_resource type="ProceduralSkyMaterial" id="1"]
 
@@ -57,16 +69,19 @@ size = Vector3(5, 3.5, 0.3)
 size = Vector3(5, 3.5, 0.3)
 
 [sub_resource type="BoxShape3D" id="14"]
-size = Vector3(0.85, 0.9, 2.2)
+size = Vector3(0.85, 0.9, 2.7)
 
 [sub_resource type="BoxMesh" id="15"]
-size = Vector3(0.85, 0.9, 2.2)
+size = Vector3(0.85, 0.9, 2.7)
 
 [sub_resource type="BoxShape3D" id="16"]
 size = Vector3(0.55, 0.55, 0.55)
 
 [sub_resource type="BoxMesh" id="17"]
 size = Vector3(0.55, 0.45, 0.55)
+
+[sub_resource type="BoxShape3D" id="18"]
+size = Vector3(0.88, 0.92, 2.74)
 
 [node name="Workshop" type="Node3D"]
 
@@ -186,6 +201,20 @@ shape = SubResource("14")
 mesh = SubResource("15")
 surface_material_override/0 = ExtResource("4")
 
+[node name="ToolReturnArea" type="Area3D" parent="ToolTable"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("18")
+interaction_id = &"tool_table_return"
+prompt_key = "PROMPT_RETURN_TOOL"
+action_name = &"hand_right"
+max_distance = 2.6
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ToolTable/ToolReturnArea"]
+shape = SubResource("18")
+
 [node name="IntroChair" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.25, 3.6)
 collision_layer = 1
@@ -199,13 +228,25 @@ mesh = SubResource("17")
 surface_material_override/0 = ExtResource("5")
 
 [node name="LugWrenchPickup" parent="." instance=ExtResource("10")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0.9, -2.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0.9, -2.4)
 
 [node name="HammerPickup" parent="." instance=ExtResource("11")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0.9, -1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0.9, -1.95)
 
 [node name="OilCanPickup" parent="." instance=ExtResource("12")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0.9, -0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0.9, -1.5)
+
+[node name="AirChuckPickup" parent="." instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0.9, -1.05)
+
+[node name="PsiGaugePickup" parent="." instance=ExtResource("20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0.9, -0.6)
+
+[node name="AirCompressor" parent="." instance=ExtResource("21")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, -2.8, 0, -3.5)
+
+[node name="TireSpawnerButton" parent="." instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 1.25, -4.95)
 
 [node name="JackPickup" parent="." instance=ExtResource("13")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0, -0.3)
@@ -214,13 +255,39 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0, -0.3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.05, 1.3)
 
 [node name="SpareTireA" parent="." instance=ExtResource("8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.36, -3.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.40, -3.7)
+initial_psi = 32.0
+initial_wheel_scale = 1.14
 
 [node name="SpareTireB" parent="." instance=ExtResource("8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.36, -3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0.40, -3.5)
+initial_psi = 6.0
+starts_repaired = false
+initial_wheel_scale = 1.14
+
+[node name="TireInspectStand" parent="." instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -1.5)
+
+[node name="PliersPickup" parent="." instance=ExtResource("24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.76, 0.63, -1.66)
+
+[node name="ReamerPickup" parent="." instance=ExtResource("25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.76, 0.63, -1.50)
+
+[node name="PlugToolPickup" parent="." instance=ExtResource("26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.76, 0.63, -1.34)
 
 [node name="Sedan" parent="." instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -0.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, -0.5)
+
+[node name="WorkshopBoard" parent="." instance=ExtResource("15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 1.85, -4.94)
+
+[node name="MarkerPickup" parent="." instance=ExtResource("16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 1.10, -4.83)
+
+[node name="EraserPickup" parent="." instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.10, -4.83)
 
 [node name="Player" parent="." instance=ExtResource("6")]
 transform = Transform3D(0.788011, 0, -0.615661, 0, 1, 0, 0.615661, 0, 0.788011, -2.4, 0, 3.2)

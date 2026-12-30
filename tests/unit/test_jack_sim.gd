@@ -29,7 +29,7 @@ func test_lock_valve_pump_to_max_then_open_and_lower() -> void:
 	var locked: bool = JackSim.toggle_valve(jack)
 	assert_bool(locked).is_true()
 
-	for i in range(4):
+	for i in range(5):
 		var res: Dictionary = JackSim.evaluate_pump(jack, _balance)
 		assert_int(int(res["outcome"])).is_equal(JackSim.PumpOutcome.RAISED)
 		JackSim.apply_pump(jack, res)
@@ -48,3 +48,21 @@ func test_lock_valve_pump_to_max_then_open_and_lower() -> void:
 
 	var lowered_zero: float = JackSim.evaluate_lower(jack, 5.0, _balance)
 	assert_float(lowered_zero).is_equal_approx(0.0, 0.001)
+
+
+func test_release_step_lowers_partially_and_smooth_display_converges() -> void:
+	var jack := JackState.new()
+	jack.placed = true
+	jack.valve_locked = true
+	jack.lift_progress = 1.0
+
+	var partial: float = JackSim.evaluate_release_step(jack, 0.5, _balance)
+	assert_float(partial).is_less(1.0)
+	assert_float(partial).is_greater(0.0)
+	assert_float(partial).is_equal_approx(1.0 - _balance.jack_lower_speed * 0.5, 0.001)
+
+	var display: float = 0.0
+	for i in range(20):
+		display = JackSim.evaluate_smooth_display(display, 0.6, 0.05, _balance.jack_rise_smooth)
+	assert_float(display).is_equal_approx(0.6, 0.01)
+	assert_float(_balance.jack_lower_speed).is_greater_equal(0.8)

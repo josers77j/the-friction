@@ -2,7 +2,6 @@ class_name StoolState
 extends PlayerState
 
 var _active_stool: Node3D = null
-var _eye_tween: Tween
 var _gravity: float = 9.8
 
 
@@ -12,8 +11,8 @@ func enter(payload: Dictionary = {}) -> void:
 	if _active_stool != null and _active_stool.has_method("attach_to_player"):
 		_active_stool.call("attach_to_player", player.global_position, player.rotation.y)
 
-	var cfg: StoolMovementConfig = player.stool_config
-	_tween_eye_height(cfg.seat_eye_height)
+	player.camera_rig.set_target_neck_height(player.stool_config.seat_eye_height)
+	player.camera_rig.impulse_crouch_toggle(true)
 	UiEvents.emit_prompt_changed("PROMPT_STAND_STOOL", &"interact")
 
 
@@ -21,8 +20,9 @@ func exit() -> void:
 	if _active_stool != null and is_instance_valid(_active_stool) and _active_stool.has_method("detach_from_player"):
 		_active_stool.call("detach_from_player", player.velocity)
 	_active_stool = null
-	_tween_eye_height(player.movement_config.stand_eye_height)
-	player.camera.rotation.z = 0.0
+	player.set_capsule_height(player.movement_config.stand_capsule_height)
+	player.camera_rig.set_target_neck_height(player.movement_config.stand_eye_height)
+	player.camera_rig.impulse_crouch_toggle(false)
 
 
 func handle_input(event: InputEvent) -> void:
@@ -92,25 +92,31 @@ func physics_update(delta: float) -> void:
 				var reflected: Vector3 = pre_horiz.bounce(flat_n) * scfg.bounce
 				player.velocity.x = reflected.x
 				player.velocity.z = reflected.z
-				player.play_camera_shake(clampf(pre_horiz.length() * 0.015, 0.015, 0.08), 0.18)
+				var local_n: Vector3 = basis_yaw.inverse() * flat_n
+				player.camera_rig.impulse_bump(local_n, clampf(pre_horiz.length() / 4.0, 0.35, 1.3))
 				break
 
 	if _active_stool != null and is_instance_valid(_active_stool) and _active_stool.has_method("follow_player"):
 		_active_stool.call("follow_player", player.global_position, player.rotation.y)
 
-	var lat_speed: float = Vector3(player.velocity.x, 0.0, player.velocity.z).dot(basis_yaw.x)
-	var lat_ratio: float = clampf(lat_speed / maxf(scfg.max_speed, 0.1), -1.0, 1.0)
-	var target_tilt: float = -lat_ratio * deg_to_rad(scfg.tilt_deg)
-	player.camera.rotation.z = lerp_angle(player.camera.rotation.z, target_tilt, minf(1.0, delta * 8.0))
+	var local_vel: Vector3 = basis_yaw.inverse() * player.velocity
+	var lat_ratio: float = clampf(local_vel.x / maxf(scfg.max_speed, 0.1), -1.0, 1.0)
+	player.camera_rig.update_motion(
+		delta,
+		local_vel,
+		player.is_on_floor(),
+		false,
+		player.hands.has_tire(),
+		lat_ratio,
+		false
+	)
 
-	player.hands.process_free_input(player)
-
-
-func _tween_eye_height(target_h: float) -> void:
-	if _eye_tween != null and _eye_tween.is_valid():
-		_eye_tween.kill()
-	if DisplayServer.get_name() == "headless":
-		player.head.position.y = target_h
-		return
-	_eye_tween = player.create_tween()
-	_eye_tween.tween_property(player.head, "position:y", target_h, 0.22).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	player.body_rig.update_body(delta, player.rotation.y, local_vel, PlayerBodyRig.Posture.SEATED, player.pitch_rad)
+	player.hands.update_locomotion(
+		delta,
+		local_vel,
+		player.is_on_floor(),
+		false,
+		player.interaction_detector.focused != null
+	)
+	player.hands.process_free_input(player, delta)

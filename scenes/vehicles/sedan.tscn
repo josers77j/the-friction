@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/vehicles/sedan.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/models/vehicles/sedan_body.glb" id="2"]
@@ -7,12 +7,34 @@
 [ext_resource type="PackedScene" path="res://scenes/vehicles/mounted_wheel.tscn" id="5"]
 [ext_resource type="Script" path="res://scripts/vehicles/jack_point_interactable.gd" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/tools/hydraulic_jack.tscn" id="7"]
+[ext_resource type="Material" path="res://data/materials/mat_preview_good.tres" id="8"]
+[ext_resource type="Material" path="res://data/materials/mat_zone_outline_white.tres" id="9"]
 
 [sub_resource type="BoxShape3D" id="1"]
-size = Vector3(1.76, 0.78, 4.26)
+size = Vector3(2.01, 0.89, 4.86)
 
 [sub_resource type="BoxShape3D" id="2"]
-size = Vector3(0.55, 0.45, 0.85)
+size = Vector3(0.8, 0.54, 2.9)
+
+[sub_resource type="BoxMesh" id="3"]
+size = Vector3(0.55, 0.14, 0.26)
+
+[sub_resource type="BoxMesh" id="4"]
+size = Vector3(0.38, 0.08, 0.12)
+
+[sub_resource type="CylinderMesh" id="5"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.72
+
+[sub_resource type="BoxMesh" id="6"]
+size = Vector3(0.035, 0.006, 2.68)
+
+[sub_resource type="BoxMesh" id="7"]
+size = Vector3(0.66, 0.006, 0.035)
+
+[sub_resource type="BoxMesh" id="8"]
+size = Vector3(0.28, 0.006, 0.03)
 
 [node name="Sedan" type="Node3D"]
 script = ExtResource("1")
@@ -24,37 +46,39 @@ collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CarTiltPivot/ChassisBody"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
 shape = SubResource("1")
 
 [node name="SedanModel" parent="CarTiltPivot" instance=ExtResource("2")]
+transform = Transform3D(1.14, 0, 0, 0, 1.14, 0, 0, 0, 1.14, 0, 0, 0)
 
 [node name="WheelFR" type="Node3D" parent="CarTiltPivot"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.83, 0.33, 1.28)
+transform = Transform3D(-1.14, 0, 0, 0, 1.14, 0, 0, 0, -1.14, 0.946, 0.376, 1.459)
 
 [node name="Tire" parent="CarTiltPivot/WheelFR" instance=ExtResource("3")]
 
 [node name="Rim" parent="CarTiltPivot/WheelFR" instance=ExtResource("4")]
 
 [node name="WheelRL" type="Node3D" parent="CarTiltPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83, 0.33, -1.28)
+transform = Transform3D(1.14, 0, 0, 0, 1.14, 0, 0, 0, 1.14, -0.946, 0.376, -1.459)
 
 [node name="Tire" parent="CarTiltPivot/WheelRL" instance=ExtResource("3")]
 
 [node name="Rim" parent="CarTiltPivot/WheelRL" instance=ExtResource("4")]
 
 [node name="WheelRR" type="Node3D" parent="CarTiltPivot"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.83, 0.33, -1.28)
+transform = Transform3D(-1.14, 0, 0, 0, 1.14, 0, 0, 0, -1.14, 0.946, 0.376, -1.459)
 
 [node name="Tire" parent="CarTiltPivot/WheelRR" instance=ExtResource("3")]
 
 [node name="Rim" parent="CarTiltPivot/WheelRR" instance=ExtResource("4")]
 
 [node name="MountedWheelFL" parent="CarTiltPivot" instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83, 0.33, 1.28)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.946, 0.376, 1.459)
+initial_wheel_scale = 1.14
 
 [node name="JackPoint" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.215, 0.72)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 0.25, 0)
 collision_layer = 8
 collision_mask = 0
 monitoring = false
@@ -62,12 +86,65 @@ monitorable = true
 script = ExtResource("6")
 interaction_id = &"sedan_jack_point"
 prompt_key = "PROMPT_PLACE_JACK"
-action_name = &"interact"
-max_distance = 2.6
+action_name = &"hand_right"
+max_distance = 2.8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="JackPoint"]
 shape = SubResource("2")
 
+[node name="JackGhostPreview" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.04, 0, 0.82)
+visible = false
+
+[node name="BaseGhost" type="MeshInstance3D" parent="JackGhostPreview"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("3")
+surface_material_override/0 = ExtResource("8")
+
+[node name="ArmGhost" type="MeshInstance3D" parent="JackGhostPreview"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.17, 0)
+mesh = SubResource("4")
+surface_material_override/0 = ExtResource("8")
+
+[node name="HandleGhost" type="MeshInstance3D" parent="JackGhostPreview"]
+transform = Transform3D(0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0, 1, -0.48, 0.38, 0)
+mesh = SubResource("5")
+surface_material_override/0 = ExtResource("8")
+
+[node name="JackZoneOutline" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.04, 0.015, 0)
+visible = false
+
+[node name="OuterEdge" type="MeshInstance3D" parent="JackZoneOutline"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0, 0)
+mesh = SubResource("6")
+surface_material_override/0 = ExtResource("9")
+
+[node name="InnerEdge" type="MeshInstance3D" parent="JackZoneOutline"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0, 0)
+mesh = SubResource("6")
+surface_material_override/0 = ExtResource("9")
+
+[node name="FrontEdge" type="MeshInstance3D" parent="JackZoneOutline"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.34)
+mesh = SubResource("7")
+surface_material_override/0 = ExtResource("9")
+
+[node name="BackEdge" type="MeshInstance3D" parent="JackZoneOutline"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.34)
+mesh = SubResource("7")
+surface_material_override/0 = ExtResource("9")
+
+[node name="FrontTick" type="MeshInstance3D" parent="JackZoneOutline"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.82)
+mesh = SubResource("8")
+surface_material_override/0 = ExtResource("9")
+
+[node name="RearTick" type="MeshInstance3D" parent="JackZoneOutline"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.82)
+mesh = SubResource("8")
+surface_material_override/0 = ExtResource("9")
+
 [node name="PlacedJack" parent="." instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0, 0.72)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.04, 0, 0.82)
 visible = false

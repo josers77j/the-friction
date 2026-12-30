@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/tire_deform.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/albedo_color = Color(0.11, 0.11, 0.12, 1)
+shader_parameter/roughness = 0.88
+shader_parameter/flatness = 0.0
+shader_parameter/overpressure = 0.0
+shader_parameter/blown_out = 0.0
+shader_parameter/wheel_radius = 0.33
+shader_parameter/rim_radius = 0.205

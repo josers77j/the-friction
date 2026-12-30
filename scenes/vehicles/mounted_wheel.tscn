@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/vehicles/mounted_wheel.gd" id="1"]
 [ext_resource type="Resource" path="res://data/balance/wheel_removal_balance.tres" id="2"]
@@ -7,6 +7,11 @@
 [ext_resource type="PackedScene" path="res://assets/models/rims/rim_5spoke.glb" id="5"]
 [ext_resource type="PackedScene" path="res://assets/models/hardware/lug_hex.glb" id="6"]
 [ext_resource type="Script" path="res://scripts/vehicles/mounted_wheel_interactable.gd" id="7"]
+[ext_resource type="Material" path="res://data/materials/mat_rubber.tres" id="8"]
+[ext_resource type="Material" path="res://data/materials/mat_tool_metal.tres" id="9"]
+[ext_resource type="Material" path="res://data/materials/mat_preview_free.tres" id="10"]
+[ext_resource type="Script" path="res://scripts/vehicles/lug_slot_interactable.gd" id="11"]
+[ext_resource type="Material" path="res://data/materials/mat_zone_outline_white.tres" id="12"]
 
 [sub_resource type="CylinderMesh" id="1"]
 top_radius = 0.075
@@ -15,8 +20,34 @@ height = 0.04
 radial_segments = 16
 
 [sub_resource type="CylinderShape3D" id="2"]
-height = 0.28
+height = 0.2
 radius = 0.38
+
+[sub_resource type="BoxMesh" id="3"]
+material = ExtResource("8")
+size = Vector3(0.045, 0.045, 0.045)
+
+[sub_resource type="CylinderMesh" id="4"]
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.055
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="5"]
+top_radius = 0.095
+bottom_radius = 0.095
+height = 0.015
+radial_segments = 24
+
+[sub_resource type="CylinderShape3D" id="6"]
+height = 0.068
+radius = 0.03
+
+[sub_resource type="TorusMesh" id="7"]
+inner_radius = 0.015
+outer_radius = 0.021
+rings = 6
+ring_segments = 8
 
 [node name="MountedWheel" type="Node3D"]
 script = ExtResource("1")
@@ -26,6 +57,39 @@ balance = ExtResource("2")
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.055, 0, 0)
 mesh = SubResource("1")
 surface_material_override/0 = ExtResource("3")
+
+[node name="HubStuds" type="Node3D" parent="."]
+
+[node name="Stud0" type="MeshInstance3D" parent="HubStuds"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.055, 0.05715, 0)
+mesh = SubResource("4")
+surface_material_override/0 = ExtResource("9")
+
+[node name="Stud1" type="MeshInstance3D" parent="HubStuds"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.055, 0.01766, 0.05435)
+mesh = SubResource("4")
+surface_material_override/0 = ExtResource("9")
+
+[node name="Stud2" type="MeshInstance3D" parent="HubStuds"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.055, -0.04624, 0.03359)
+mesh = SubResource("4")
+surface_material_override/0 = ExtResource("9")
+
+[node name="Stud3" type="MeshInstance3D" parent="HubStuds"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.055, -0.04624, -0.03359)
+mesh = SubResource("4")
+surface_material_override/0 = ExtResource("9")
+
+[node name="Stud4" type="MeshInstance3D" parent="HubStuds"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.055, 0.01766, -0.05435)
+mesh = SubResource("4")
+surface_material_override/0 = ExtResource("9")
+
+[node name="AlignRing" type="MeshInstance3D" parent="."]
+visible = false
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.09, 0, 0)
+mesh = SubResource("5")
+surface_material_override/0 = ExtResource("10")
 
 [node name="WheelVisual" type="Node3D" parent="."]
 
@@ -48,6 +112,41 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.082, -0.04624, -0.03359)
 [node name="Lug4" parent="WheelVisual" instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.082, 0.01766, -0.05435)
 
+[node name="LugSlotGuide0" type="MeshInstance3D" parent="WheelVisual"]
+visible = false
+cast_shadow = 0
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.094, 0.05715, 0)
+mesh = SubResource("7")
+surface_material_override/0 = ExtResource("12")
+
+[node name="LugSlotGuide1" type="MeshInstance3D" parent="WheelVisual"]
+visible = false
+cast_shadow = 0
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.094, 0.01766, 0.05435)
+mesh = SubResource("7")
+surface_material_override/0 = ExtResource("12")
+
+[node name="LugSlotGuide2" type="MeshInstance3D" parent="WheelVisual"]
+visible = false
+cast_shadow = 0
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.094, -0.04624, 0.03359)
+mesh = SubResource("7")
+surface_material_override/0 = ExtResource("12")
+
+[node name="LugSlotGuide3" type="MeshInstance3D" parent="WheelVisual"]
+visible = false
+cast_shadow = 0
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.094, -0.04624, -0.03359)
+mesh = SubResource("7")
+surface_material_override/0 = ExtResource("12")
+
+[node name="LugSlotGuide4" type="MeshInstance3D" parent="WheelVisual"]
+visible = false
+cast_shadow = 0
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.094, 0.01766, -0.05435)
+mesh = SubResource("7")
+surface_material_override/0 = ExtResource("12")
+
 [node name="Interactable" type="Area3D" parent="."]
 collision_layer = 8
 collision_mask = 0
@@ -56,9 +155,108 @@ monitorable = true
 script = ExtResource("7")
 interaction_id = &"mounted_wheel"
 prompt_key = "PROMPT_KICK_WHEEL"
-action_name = &"hand_right"
+action_name = &"hand_left"
 max_distance = 2.4
+supports_hold = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.04, 0, 0)
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.04, 0, 0)
 shape = SubResource("2")
+
+[node name="LugSlot0" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.096, 0.05715, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("11")
+interaction_id = &"lug_slot_0"
+action_name = &"hand_left"
+max_distance = 2.2
+supports_hold = true
+slot_index = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LugSlot0"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("6")
+
+[node name="LugSlot1" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.096, 0.01766, 0.05435)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("11")
+interaction_id = &"lug_slot_1"
+action_name = &"hand_left"
+max_distance = 2.2
+supports_hold = true
+slot_index = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LugSlot1"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("6")
+
+[node name="LugSlot2" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.096, -0.04624, 0.03359)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("11")
+interaction_id = &"lug_slot_2"
+action_name = &"hand_left"
+max_distance = 2.2
+supports_hold = true
+slot_index = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LugSlot2"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("6")
+
+[node name="LugSlot3" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.096, -0.04624, -0.03359)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("11")
+interaction_id = &"lug_slot_3"
+action_name = &"hand_left"
+max_distance = 2.2
+supports_hold = true
+slot_index = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LugSlot3"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("6")
+
+[node name="LugSlot4" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.096, 0.01766, -0.05435)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("11")
+interaction_id = &"lug_slot_4"
+action_name = &"hand_left"
+max_distance = 2.2
+supports_hold = true
+slot_index = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LugSlot4"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("6")
+
+[node name="BurstParticles" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 24
+lifetime = 0.65
+one_shot = true
+explosiveness = 0.95
+mesh = SubResource("3")
+spread = 180.0
+initial_velocity_min = 4.0
+initial_velocity_max = 7.5
+scale_amount_min = 0.5
+scale_amount_max = 1.4

@@ -30,6 +30,8 @@ static func get_action_label(action: StringName, device: int) -> String:
 static func format_prompt(prompt_key: String, action: StringName, device: int) -> String:
 	if prompt_key.is_empty():
 		return ""
+	if action == &"":
+		return TranslationServer.translate(prompt_key)
 	var label: String = get_action_label(action, device)
 	var text: String = TranslationServer.translate(prompt_key)
 	var pattern: String = TranslationServer.translate("PROMPT_FORMAT")
@@ -75,6 +77,10 @@ static func _format_joy_button(button: JoyButton) -> String:
 			return TranslationServer.translate("INPUT_JOY_X")
 		JOY_BUTTON_Y:
 			return TranslationServer.translate("INPUT_JOY_Y")
+		JOY_BUTTON_LEFT_SHOULDER:
+			return TranslationServer.translate("INPUT_JOY_LB")
+		JOY_BUTTON_RIGHT_SHOULDER:
+			return TranslationServer.translate("INPUT_JOY_RB")
 		JOY_BUTTON_DPAD_LEFT:
 			return TranslationServer.translate("INPUT_JOY_DPAD_LEFT")
 		JOY_BUTTON_DPAD_UP:

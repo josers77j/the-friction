@@ -11,6 +11,16 @@ func _ready() -> void:
 	_interactable.interacted.connect(_on_interacted)
 
 
+func _physics_process(_delta: float) -> void:
+	if freeze:
+		return
+	if linear_velocity.length() > 4.5:
+		linear_velocity = linear_velocity.normalized() * 4.5
+	if linear_velocity.length() < 0.08 and angular_velocity.length() < 0.15:
+		linear_velocity = Vector3.ZERO
+		angular_velocity = Vector3.ZERO
+
+
 func _on_interacted(actor: Node) -> void:
 	if actor is Player:
 		var p: Player = actor as Player

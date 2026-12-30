@@ -1,13 +1,17 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/props/tire_body.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/models/tires/tire_urban.glb" id="2"]
 [ext_resource type="PackedScene" path="res://assets/models/rims/rim_5spoke.glb" id="3"]
 [ext_resource type="Material" path="res://data/materials/mat_lug_nut.tres" id="4"]
+[ext_resource type="Script" path="res://scripts/props/tire_interactable.gd" id="5"]
+[ext_resource type="Material" path="res://data/materials/mat_rubber.tres" id="6"]
+[ext_resource type="Material" path="res://data/materials/mat_hole_dark.tres" id="7"]
+[ext_resource type="Material" path="res://data/materials/mat_plug_rubber.tres" id="8"]
 
 [sub_resource type="PhysicsMaterial" id="1"]
 friction = 0.9
-bounce = 0.1
+bounce = 0.52
 
 [sub_resource type="CylinderShape3D" id="2"]
 height = 0.22
@@ -19,11 +23,31 @@ bottom_radius = 0.005
 height = 0.05
 radial_segments = 8
 
+[sub_resource type="SphereShape3D" id="4"]
+radius = 0.36
+
+[sub_resource type="BoxMesh" id="5"]
+material = ExtResource("6")
+size = Vector3(0.045, 0.045, 0.045)
+
+[sub_resource type="CylinderMesh" id="6"]
+top_radius = 0.011
+bottom_radius = 0.011
+height = 0.012
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="7"]
+top_radius = 0.008
+bottom_radius = 0.009
+height = 0.032
+radial_segments = 8
+
 [node name="Tire" type="RigidBody3D"]
 collision_layer = 12
 collision_mask = 55
 mass = 9.0
 physics_material_override = SubResource("1")
+continuous_cd = true
 linear_damp = 0.05
 angular_damp = 0.15
 script = ExtResource("1")
@@ -36,7 +60,46 @@ shape = SubResource("2")
 
 [node name="RimModel" parent="." instance=ExtResource("3")]
 
-[node name="NailMesh" type="MeshInstance3D" parent="."]
+[node name="DamageAnchor" type="Node3D" parent="."]
+
+[node name="NailMesh" type="MeshInstance3D" parent="DamageAnchor"]
 visible = false
 mesh = SubResource("3")
 surface_material_override/0 = ExtResource("4")
+
+[node name="HoleMesh" type="MeshInstance3D" parent="DamageAnchor"]
+visible = false
+mesh = SubResource("6")
+surface_material_override/0 = ExtResource("7")
+
+[node name="PlugMesh" type="MeshInstance3D" parent="DamageAnchor"]
+visible = false
+mesh = SubResource("7")
+surface_material_override/0 = ExtResource("8")
+
+[node name="TireInteractable" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("5")
+interaction_id = &"loose_tire_air"
+action_name = &"hand_left"
+max_distance = 2.4
+supports_hold = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TireInteractable"]
+shape = SubResource("4")
+
+[node name="BurstParticles" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 24
+lifetime = 0.65
+one_shot = true
+explosiveness = 0.95
+mesh = SubResource("5")
+spread = 180.0
+initial_velocity_min = 4.0
+initial_velocity_max = 7.5
+scale_amount_min = 0.5
+scale_amount_max = 1.4
